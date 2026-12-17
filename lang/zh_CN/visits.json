@@ -1,0 +1,6 @@
+{
+    "date_order": "结束日期不能早于开始日期。",
+    "ip_invalid": "请输入有效的 IP 地址。",
+    "from_invalid": "请输入有效的开始日期。",
+    "to_invalid": "请输入有效的结束日期。"
+}

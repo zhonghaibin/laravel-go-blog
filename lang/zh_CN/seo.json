@@ -1,0 +1,6 @@
+{
+    "invalid_app_url": "SEO: APP_URL 必须是有效的 HTTP/HTTPS 站点根地址，不能包含账号、查询参数或片段",
+    "invalid_image_url": "SEO: SITE_SEO_IMAGE 必须是完整的 HTTP/HTTPS 图片地址",
+    "posts_title": "文章",
+    "category_posts": "%s分类文章"
+}

@@ -1,0 +1,8 @@
+{
+    "permissions_changed": "管理员权限已变更，请重新登录。",
+    "cannot_change_self": "不能在后台修改自己的管理员权限。",
+    "user_stale": "该用户的权限已变更，请刷新后重试。",
+    "permissions_updated": "用户权限已更新。",
+    "user_id_invalid": "请输入有效的用户 ID",
+    "user_permissions_updated": "用户 %d 的管理员权限已更新。"
+}

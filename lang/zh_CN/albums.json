@@ -1,0 +1,14 @@
+{
+    "uploaded": "已上传 %d 张图片。",
+    "photo_deleted": "图片已删除。",
+    "saved": "相册已保存。",
+    "photo_saved": "图片信息已保存。",
+    "title_required": "请输入相册名称。",
+    "pruned": "已清理 %d 个无引用相册文件。",
+    "deleted": "相册及其中的图片已删除。",
+    "image_invalid": "请选择完整有效的 JPEG、PNG 或 GIF 图片，单边不超过 10000 像素，总像素不超过 2400 万。",
+    "upload_count": "每次请选择 1 至 8 张图片。",
+    "prune_description": "清理超过 24 小时且没有数据库引用的相册文件",
+    "stale": "内容已被其他页面修改，请刷新后重试。",
+    "image_size": "每张图片大小不能超过 5 MiB。"
+}

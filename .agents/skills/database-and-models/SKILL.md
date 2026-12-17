@@ -9,10 +9,9 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 
 ## Models & Relationships
 
-- Define models in `models/`. Models include the `model.Model` embed to track the database connection and loaded relationships. `post.RelationLoaded("user")` distinguishes a missing user from one you never queried.
-- Add `json` tags to column fields, use pointers (`*string`, `*time.Time`) for nullable columns, and add `db:",default"` for database defaults.
+- Models are plain Go structs in `models/`—do not embed a base type. Add `json` tags on every field, use pointer fields (`*string`, `*time.Time`) for nullable columns, and add `db:",default"` for columns that have database defaults.
 - Keep each model, its model-specific enums, and its authorization abilities together in `models/<model>.go` (unless the project already uses a separate `policies/` package), ordered top-down as model, then policy functions. Keep model factories in `database/factories/`.
-- Pass a `context.Context` (`r` from handlers, `ctx` from jobs/actions, `client.Context()` from tests) to `model.Create`, `model.Save`, `model.Delete`, and to the methods that run a `model.Query[T]()` (such as `Get`). `model.Query[T]()` takes no context.
+- Pass a `context.Context` (`r` from handlers, `ctx` from jobs/actions, `client.Context()` from tests) to `model.Create`, `model.Save`, `model.Delete`, and to the methods that run a `model.Query[T]()` (such as `Get`). `model.Query[T]()` takes no context. Pass the request to `model.FromRoute[T]`—for example `model.FromRoute[models.Post](r, "post")` in a handler.
 - Declare relationships with `model` struct tags (`model:"belongs_to"`, `model:"has_many"`, `model:"has_one"`, `model:"belongs_to_many"`) and `json:"...,omitzero"` so unloaded relationships are omitted from JSON.
 - Relationships are never lazy-loaded in Laravel for Go. Eager load what you need with `.With("user", "comments")`, or query them explicitly with `model.Related`.
 - Use `WithCount` instead of loading full relationships just to count them, chunk large datasets rather than loading everything into memory, and pair pagination with a deterministic `OrderBy` (adding a unique tie-breaker like `id` when order matters).
@@ -22,15 +21,9 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 // models/post.go
 package models
 
-import (
-	"time"
-
-	"go.laravel.com/model"
-)
+import "time"
 
 type Post struct {
-	model.Model
-
 	ID          int64      `json:"id"`
 	UserID      int64      `json:"user_id"`
 	Title       string     `json:"title"`
@@ -67,8 +60,6 @@ func createPostsTable(ctx context.Context) error {
 		table.ID()
 		table.ForeignID("user_id").Constrained().CascadeOnDelete()
 		table.String("title")
-		table.Text("body").Nullable()
-		table.Integer("votes").Default(0)
 		table.Timestamp("published_at").Nullable()
 		table.Timestamps()
 

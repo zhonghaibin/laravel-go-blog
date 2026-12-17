@@ -28,6 +28,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 ## Conventions
 
+- 所有表和实际数据库字段必须有明确的中文备注，包括框架创建的会话、缓存、队列与迁移记录表。新建表用 `table.Comment(...)`，新建字段用 `.Comment(...)`；`ID()`、`Timestamps()` 等辅助方法生成的字段也要覆盖。已经执行的迁移不修改，使用新增前向迁移补备注，且不得为修改备注改变字段类型、默认值、可空性或业务数据。未经用户明确授权，不执行迁移，也不运行会自动执行迁移的数据库测试。
+
 - Check the installed framework docs first. Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.
 - Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's authorization policy alongside the model (or in `policies/` if the project uses one), and group small sets of events or listeners together rather than splitting every type into its own file.
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler package rather than adding custom verb functions to an existing resource.
@@ -46,3 +48,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
+

@@ -1,0 +1,14 @@
+{
+    "moderation_forbidden": "没有评论审核权限。",
+    "deleted_moderation": "已删除的评论不能审核。",
+    "parent_pending": "请先通过父评论的审核。",
+    "closed": "评论已关闭。",
+    "parent_invalid": "只能回复同一篇文章下已通过审核且未删除的一级评论。",
+    "stale": "评论已被修改，请刷新后重试。",
+    "body_required": "请输入评论内容。",
+    "published": "评论已发布。",
+    "pending": "评论已提交，审核通过后会公开显示。",
+    "updated": "评论已更新；需要审核时，请在个人中心查看状态。",
+    "deleted": "评论已删除。",
+    "moderated": "评论审核状态已更新。"
+}

@@ -1,0 +1,7 @@
+{
+    "stale": "个人资料已更新，请刷新后重试。",
+    "name_required": "请输入昵称。",
+    "avatar_invalid": "头像必须是完整的 HTTP/HTTPS 地址。",
+    "website_invalid": "个人网站必须是完整的 HTTP/HTTPS 地址。",
+    "saved": "个人资料已保存。"
+}

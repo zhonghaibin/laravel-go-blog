@@ -1,0 +1,16 @@
+{
+    "not_found": "文章不存在。",
+    "published": "文章已发布。",
+    "draft_saved": "草稿已保存，仅作者和管理员可见。",
+    "stale": "文章已更新，请刷新后重试。",
+    "saved": "修改已保存。",
+    "version_required": "请刷新后携带文章版本再删除。",
+    "stale_delete": "文章已更新，请刷新后再删除。",
+    "deleted": "文章已删除。",
+    "body_required": "请输入正文内容，空段落或图片不能单独作为文章正文。",
+    "body_too_long": "正文不能超过 60000 字。",
+    "preserve_changes": "文章已在其他页面更新。请先复制你的修改，再刷新页面后重试。",
+    "category_missing": "分类不存在，请选择已有分类或先由管理员创建。",
+    "category_mismatch": "分类名称与分类 ID 不一致，请刷新后重新选择。",
+    "category_hidden": "该分类已隐藏，请选择其他分类。"
+}

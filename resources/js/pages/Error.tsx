@@ -1,21 +1,39 @@
+import { t } from '@/i18n';
+import { Link } from '@inertiajs/react';
+import SiteLayout from '@/layouts/SiteLayout';
+
 interface Props {
-    error: {
-        status: number;
-        message: string;
-    };
+    error: { status: number; message: string };
 }
 
+const messages: Record<number, { title: string; description: string }> = {
+    401: { title: t('errors.unauthenticated_title'), description: t('errors.unauthenticated_description') },
+    403: { title: t('errors.forbidden_title'), description: t('errors.forbidden_description') },
+    404: { title: t('errors.not_found_title'), description: t('errors.not_found_description') },
+    429: { title: t('errors.rate_limit_title'), description: t('errors.rate_limit_description') },
+    500: { title: t('errors.server_title'), description: t('errors.server_description') },
+};
+
 export default function Error({ error }: Props) {
+    const message = messages[error.status] ?? { title: t('errors.fallback_title'), description: error.message };
+
     return (
-        <>
-            <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-                <main className="flex items-center gap-4 text-[#706f6c]">
-                    <span className="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">
-                        {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
-            </div>
-        </>
+        <SiteLayout>
+            <section className="error-page">
+                <span className="error-code">{error.status}</span>
+                <h1>{message.title}</h1>
+                <p>{message.description}</p>
+                {error.status === 403 && (
+                    <div className="auth-help">
+                        <Link href="/email/verify">{t('auth.verify_again')}</Link>
+                        <Link href="/login">{t('auth.back_login')}</Link>
+                    </div>
+                )}
+                <Link href={error.status === 401 ? '/login' : '/'} className="button">
+                    {error.status === 401 ? t('auth.go_login') : t('common.back_home')}{' '}
+                    <span aria-hidden="true">↗</span>
+                </Link>
+            </section>
+        </SiteLayout>
     );
 }

@@ -1,0 +1,8 @@
+{
+    "self_recipient": "不能给自己发送私信。",
+    "recipient_unavailable": "收件用户不存在或暂不能接收私信。",
+    "client_id_reused": "该发送请求已被使用，请勿用同一 client_id 发送不同消息。",
+    "not_found": "私信不存在。",
+    "body_required": "请输入私信内容。",
+    "sent": "站内信已发送。"
+}

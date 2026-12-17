@@ -1,0 +1,21 @@
+{
+    "required": "请填写:attribute。",
+    "invalid": ":attribute的类型或格式不正确。",
+    "email": "请输入有效的:attribute地址。",
+    "confirmed": ":attribute与确认值不一致。",
+    "in": "请选择有效的:attribute。",
+    "regex": ":attribute格式不正确。",
+    "not_regex": ":attribute包含不允许的字符。",
+    "uuid": ":attribute必须是有效的 UUID。",
+    "ip": "请输入有效的:attribute。",
+    "date_format": ":attribute必须符合 :format 格式。",
+    "current_password": "当前密码不正确。",
+    "password_bytes": ":attribute不能超过 :max 字节。",
+    "unique": ":attribute已被使用。",
+    "min.string": ":attribute至少需要 :min 个字。",
+    "max.string": ":attribute不能超过 :max 个字。",
+    "min.numeric": ":attribute不能小于 :min。",
+    "max.numeric": ":attribute不能大于 :max。",
+    "min.array": ":attribute至少需要 :min 项。",
+    "max.array": ":attribute不能超过 :max 项。"
+}
